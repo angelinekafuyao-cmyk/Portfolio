@@ -1,0 +1,398 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Mika Fernandez — Multimedia Journalist</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Space+Grotesk:wght@500;700&family=Work+Sans:wght@400;500&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --paper:#F4F2EC;
+    --ink:#0B0E14;
+    --blue:#1456FF;
+    --red:#E8331C;
+    --yellow:#FFC531;
+    --pink:#FF3E88;
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--paper);color:var(--ink);font-family:'Work Sans',sans-serif;overflow-x:hidden;}
+  ::selection{background:var(--red);color:var(--paper);}
+
+  .mono{font-family:'JetBrains Mono',monospace;text-transform:uppercase;letter-spacing:0.1em;font-size:0.7rem;}
+
+  /* NAV */
+  nav{
+    position:fixed;top:0;left:0;right:0;z-index:100;
+    display:flex;justify-content:space-between;align-items:center;
+    padding:1.2rem 2.5rem;
+    background:var(--paper);
+    border-bottom:2px solid var(--ink);
+  }
+  nav a{color:var(--ink);text-decoration:none;}
+  .brand{font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:1rem;}
+  .nav-links{display:flex;gap:2rem;align-items:center;}
+  .nav-links a:hover{color:var(--red);}
+  .on-air{display:flex;align-items:center;gap:0.5rem;}
+  .dot{width:8px;height:8px;border-radius:50%;background:var(--red);animation:pulse 1.4s ease-in-out infinite;}
+  @keyframes pulse{0%,100%{opacity:1;}50%{opacity:0.25;}}
+
+  /* HERO */
+  .hero{padding:8.5rem 2.5rem 0;}
+  .eyebrow{color:var(--blue);margin-bottom:1.2rem;}
+  .hero h1{
+    font-family:'Bebas Neue',sans-serif;
+    font-size:clamp(3rem,10vw,7.5rem);
+    line-height:0.9;
+    text-transform:uppercase;
+    letter-spacing:0.01em;
+  }
+  .hero-sub{
+    margin-top:1.6rem;max-width:52ch;font-size:1.1rem;font-weight:500;
+  }
+
+  /* TICKER */
+  .ticker-wrap{
+    margin-top:3rem;
+    border-top:2px solid var(--ink);
+    border-bottom:2px solid var(--ink);
+    background:var(--ink);
+    overflow:hidden;
+    white-space:nowrap;
+  }
+  .ticker{
+    display:inline-flex;
+    padding:0.9rem 0;
+    animation:scroll-left 40s linear infinite;
+  }
+  .ticker span{
+    color:var(--paper);
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.85rem;
+    letter-spacing:0.04em;
+    padding:0 2rem;
+    border-right:1px solid #3a3d47;
+  }
+  @keyframes scroll-left{
+    0%{transform:translateX(0);}
+    100%{transform:translateX(-50%);}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .ticker{animation:none;}
+    .dot{animation:none;}
+  }
+
+  /* FILTER BAR */
+  .filter-bar{
+    position:sticky;top:63px;z-index:90;
+    background:var(--paper);
+    padding:1.4rem 2.5rem;
+    display:flex;gap:0.7rem;flex-wrap:wrap;
+    border-bottom:1px solid #d8d5cb;
+  }
+  .filter-btn{
+    font-family:'JetBrains Mono',monospace;
+    text-transform:uppercase;letter-spacing:0.08em;font-size:0.72rem;
+    padding:0.55rem 1.1rem;
+    border:1.5px solid var(--ink);
+    border-radius:999px;
+    background:transparent;
+    cursor:pointer;
+    color:var(--ink);
+    transition:all 0.15s ease;
+  }
+  .filter-btn.active[data-type="all"]{background:var(--ink);color:var(--paper);}
+  .filter-btn.active[data-type="News Article"]{background:var(--blue);color:var(--paper);border-color:var(--blue);}
+  .filter-btn.active[data-type="News Report"]{background:var(--red);color:var(--paper);border-color:var(--red);}
+  .filter-btn.active[data-type="Photos"]{background:var(--yellow);color:var(--ink);border-color:var(--yellow);}
+  .filter-btn.active[data-type="Reels"]{background:var(--pink);color:var(--paper);border-color:var(--pink);}
+
+  /* CLIENT SECTIONS */
+  .client-section{padding:4rem 2.5rem 1rem;}
+  .client-head{
+    display:flex;align-items:baseline;gap:1rem;flex-wrap:wrap;
+    margin-bottom:2rem;
+    padding-bottom:1rem;
+    border-bottom:3px solid var(--ink);
+  }
+  .client-head h2{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;
+    font-size:clamp(1.5rem,3.6vw,2.2rem);
+    text-transform:uppercase;
+  }
+  .client-head .mono{color:var(--red);}
+
+  .item-list{display:flex;flex-direction:column;gap:0;}
+  .item{
+    display:grid;
+    grid-template-columns:130px 1fr auto;
+    align-items:center;
+    gap:1.2rem;
+    padding:1.1rem 0.5rem;
+    border-bottom:1px solid #ddd9cc;
+    text-decoration:none;
+    color:var(--ink);
+    transition:background 0.15s ease, padding-left 0.15s ease;
+  }
+  .item:hover{background:#ffffffaa;padding-left:1rem;}
+  .tag{
+    font-family:'JetBrains Mono',monospace;
+    font-size:0.65rem;text-transform:uppercase;letter-spacing:0.06em;
+    padding:0.32rem 0.6rem;border-radius:5px;
+    text-align:center;
+    width:fit-content;
+  }
+  .tag.news-article{background:var(--blue);color:var(--paper);}
+  .tag.news-report{background:var(--red);color:var(--paper);}
+  .tag.photos{background:var(--yellow);color:var(--ink);}
+  .tag.reels{background:var(--pink);color:var(--paper);}
+
+  .item h3{
+    font-family:'Space Grotesk',sans-serif;font-weight:500;font-size:1.02rem;
+  }
+  .item .arrow{font-family:'JetBrains Mono',monospace;font-size:0.9rem;opacity:0.5;}
+  .item:hover .arrow{opacity:1;color:var(--red);}
+  .item.hidden{display:none;}
+
+  /* ABOUT */
+  .about{
+    padding:6rem 2.5rem;background:var(--ink);color:var(--paper);
+    border-radius:24px;margin:5rem 2.5rem 2rem;
+  }
+  .about-grid{display:grid;grid-template-columns:1.2fr 1fr;gap:4rem;}
+  .about h2{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;
+    font-size:clamp(1.6rem,3.6vw,2.2rem);text-transform:uppercase;margin-bottom:1.4rem;
+  }
+  .about p{font-size:1.02rem;line-height:1.7;color:#D8D6E8;max-width:50ch;}
+  .about .mono{color:var(--yellow);margin-bottom:0.9rem;display:block;}
+  .skills{display:flex;flex-wrap:wrap;gap:0.6rem;align-content:flex-start;}
+  .skills span{
+    padding:0.5rem 1rem;border-radius:999px;
+    font-family:'JetBrains Mono',monospace;font-size:0.75rem;
+    text-transform:uppercase;letter-spacing:0.05em;
+  }
+  .skills span:nth-child(5n+1){background:var(--blue);color:var(--paper);}
+  .skills span:nth-child(5n+2){background:var(--red);color:var(--paper);}
+  .skills span:nth-child(5n+3){background:var(--yellow);color:var(--ink);}
+  .skills span:nth-child(5n+4){background:var(--pink);color:var(--paper);}
+  .skills span:nth-child(5n+5){background:#3A3D47;color:var(--paper);}
+
+  /* CONTACT */
+  .contact{padding:6rem 2.5rem 4rem;}
+  .contact .mono{color:var(--blue);margin-bottom:1.2rem;display:block;}
+  .contact h2{
+    font-family:'Bebas Neue',sans-serif;text-transform:uppercase;
+    font-size:clamp(2.2rem,7vw,5rem);line-height:0.95;margin-bottom:2rem;
+  }
+  .contact-email{
+    font-family:'Space Grotesk',sans-serif;font-weight:700;
+    font-size:clamp(1.2rem,3vw,1.6rem);color:var(--ink);text-decoration:none;
+    border-bottom:3px solid var(--red);padding-bottom:0.3rem;
+  }
+  .socials{margin-top:2.5rem;display:flex;gap:2rem;}
+  .socials a{color:var(--ink);text-decoration:none;}
+  .socials a:hover{color:var(--blue);}
+
+  footer{padding:2rem 2.5rem 3rem;display:flex;justify-content:space-between;opacity:0.6;}
+
+  @media (max-width:720px){
+    .item{grid-template-columns:90px 1fr;}
+    .item .arrow{display:none;}
+    .about-grid{grid-template-columns:1fr;gap:2rem;}
+    .client-section, .about, .contact, .hero{padding-left:1.4rem;padding-right:1.4rem;}
+    nav{padding:1rem 1.4rem;}
+    .filter-bar{padding:1rem 1.4rem;}
+  }
+  a:focus-visible, button:focus-visible{outline:3px solid var(--blue);outline-offset:2px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#top" class="brand">Mika Fernandez</a>
+  <div class="nav-links">
+    <a href="#work" class="mono">Work</a>
+    <a href="#about" class="mono">About</a>
+    <a href="#contact" class="mono">Contact</a>
+    <span class="on-air mono"><span class="dot"></span>On Air</span>
+  </div>
+</nav>
+
+<section class="hero" id="top">
+  <div class="eyebrow mono">Multimedia Journalist — Cordillera Region</div>
+  <h1>Mika Fernandez</h1>
+  <p class="hero-sub">I cover Baguio and Benguet on the ground — news articles, video reports, event photography, and short-form reels for local outlets and government offices.</p>
+  <div class="ticker-wrap">
+    <div class="ticker mono" id="ticker"></div>
+  </div>
+</section>
+
+<div class="filter-bar mono" id="filterBar">
+  <button class="filter-btn active" data-type="all">All</button>
+  <button class="filter-btn" data-type="News Article">News Article</button>
+  <button class="filter-btn" data-type="News Report">News Report</button>
+  <button class="filter-btn" data-type="Photos">Photos</button>
+  <button class="filter-btn" data-type="Reels">Reels</button>
+</div>
+
+<div id="work"></div>
+
+<section class="about" id="about">
+  <div class="about-grid">
+    <div>
+      <span class="mono">The short version</span>
+      <h2>About</h2>
+      <p>I'm a multimedia journalist based in Baguio, reporting on local government, culture, and community life across the Cordillera. My work moves between formats — a written article one day, a field video report or Facebook Live the next, event photography and short reels for social the day after that.</p>
+    </div>
+    <div>
+      <span class="mono">Coverage & skills</span>
+      <div class="skills">
+        <span>Field Reporting</span>
+        <span>Videography</span>
+        <span>Photojournalism</span>
+        <span>Live Coverage</span>
+        <span>Social Video / Reels</span>
+        <span>Local Government Beat</span>
+        <span>Ilocano & Tagalog</span>
+        <span>Event Coverage</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="contact" id="contact">
+  <span class="mono">Get in touch</span>
+  <h2>Got a story<br>to cover?</h2>
+  <a href="mailto:hello@mikafernandez.press" class="contact-email">hello@mikafernandez.press</a>
+  <div class="socials mono">
+    <a href="#">Facebook</a>
+    <a href="#">Instagram</a>
+    <a href="#">LinkedIn</a>
+  </div>
+</section>
+
+<footer class="mono">
+  <span>© 2026 Mika Fernandez</span>
+  <span>Baguio, PH</span>
+</footer>
+
+<script>
+const data = [
+  {client:"Baguio Herald Express", type:"News Article", title:"La Trinidad, Buguias won first place on Nateng ay Nataguan Cookfest", url:"https://baguioheraldexpressonline.com/la-trinidad-buguias-won-first-place-on-nateng-ay-nataguan-cookfest/"},
+  {client:"Baguio Herald Express", type:"News Article", title:"Wilcon opens first store in Benguet", url:"https://baguioheraldexpressonline.com/wilcon-opens-first-store-in-benguet/"},
+  {client:"Baguio Herald Express", type:"News Article", title:"Tuba Ava festival highlights Agri, Culture, Tourism growth", url:"https://baguioheraldexpressonline.com/tuba-ava-festival-highlights-agri-culture-tourism-growth/"},
+  {client:"Baguio Herald Express", type:"News Article", title:"DIWATA holds planting of the everlasting plant at the Baguio", url:"https://baguioheraldexpressonline.com/diwata-holds-planting-of-the-everlasting-plant-at-the-baguio/"},
+  {client:"Baguio Herald Express", type:"News Article", title:"Benguet strengthens quarantine measures amid ASF concerns", url:"https://baguioheraldexpressonline.com/benguet-strengthens-quarantine-measures-amid-asf-concerns/"},
+  {client:"Baguio Herald Express", type:"News Article", title:"Benguet tennis association offers clinic for aspiring players", url:"https://baguioheraldexpressonline.com/benguet-tennis-association-offers-clinic-for-aspiring-players/#google_vignette"},
+  {client:"Baguio Herald Express", type:"News Article", title:"Marcos to grace Benguet Adivay festival", url:"https://baguioheraldexpressonline.com/marcos-to-grace-benguet-adivay-festival/"},
+  {client:"Baguio Herald Express", type:"News Article", title:"Hungduan lad bags first Mr. Grand Phils. – Cordillera", url:"https://baguioheraldexpressonline.com/hungduan-lad-bags-first-mr-grand-phils-cordillera/#google_vignette"},
+  {client:"Baguio Herald Express", type:"News Article", title:"Cordillera Festivals of Festivals rekindles region's unity", url:"https://baguioheraldexpressonline.com/cordillera-festivals-of-festivals-rekindles-regions-unity/"},
+  {client:"Baguio Herald Express", type:"News Report", title:"Wilcon Opening", url:"https://www.facebook.com/watch/?v=1178242636622734"},
+  {client:"Baguio Herald Express", type:"News Report", title:"Certificates of Candidacy ng Lakas-CMD at Partido Federal ng Pilipinas", url:"https://www.facebook.com/share/v/19rpTB36M2/"},
+  {client:"Baguio Herald Express", type:"News Report", title:"Sustainability Tour", url:"https://www.facebook.com/watch/?v=1248030339787198"},
+  {client:"Baguio Herald Express", type:"News Report", title:"Mr. Baguio Bodybuilding", url:"https://www.facebook.com/watch/?v=1206883423883021"},
+  {client:"Baguio Herald Express", type:"News Report", title:"Ibagiw Gala Opening", url:"https://www.facebook.com/watch/?v=1021675053091647"},
+  {client:"Baguio Herald Express", type:"News Report", title:"Kapihan sa Beguet for Adivay 2024", url:"https://www.facebook.com/share/v/1BZ4zAop6Q/"},
+  {client:"Baguio Herald Express", type:"News Report", title:"Tourism Week sa La Trinidad", url:"https://www.facebook.com/share/v/16yib23KEq/"},
+  {client:"Baguio Herald Express", type:"News Report", title:"Mr Grand Coronation", url:"https://www.facebook.com/watch/?v=555269090514270"},
+  {client:"Baguio Herald Express", type:"Photos", title:"Baguio Charter Day", url:"https://www.facebook.com/share/p/1FREsofVXr/"},
+  {client:"Baguio Herald Express", type:"Photos", title:"The 34th Regular Meeting of the Sangguniang Bayan of La Trinidad", url:"https://www.facebook.com/share/p/1DFyvtNxkm/"},
+  {client:"Baguio Herald Express", type:"Photos", title:"111th Regular Meeting of the Sangguniang Panlalawigan", url:"https://www.facebook.com/share/p/18DMDPYCUj/"},
+  {client:"Baguio Herald Express", type:"Photos", title:"Awarding of the 28th Nick Domalsin Cup - Mr. Baguio 2024 Candidates", url:"https://www.facebook.com/share/p/16SvFvh9pa/"},
+  {client:"Baguio Herald Express", type:"Photos", title:"Tourism Week in La Trinidad", url:"https://www.facebook.com/share/p/1DeYPXnuJf/"},
+  {client:"Baguio Herald Express", type:"Photos", title:"Certificates of Candidacy Filing", url:"https://www.facebook.com/share/p/1C378vKByo/"},
+  {client:"Baguio Herald Express", type:"Photos", title:"Corn Cluster Consultative Meeting for CAR", url:"https://www.facebook.com/share/p/1KUdnoxnPJ/"},
+  {client:"Baguio Herald Express", type:"Photos", title:"Indigenous Cordillera Games Competition", url:"https://www.facebook.com/share/p/1FdQUxUJm6/"},
+  {client:"Baguio Herald Express", type:"Photos", title:"Tennis Tournament", url:"https://www.facebook.com/share/p/1BB3g9dQSY/"},
+  {client:"Baguio Herald Express", type:"Photos", title:"PMSEA-DIWATA", url:"https://www.facebook.com/share/p/14Y3KGCd2g2/"},
+  {client:"Baguio Herald Express", type:"Photos", title:"Kinuday/Kiniing Cooking Contest", url:"https://www.facebook.com/share/p/18LDV99Jf9/"},
+  {client:"Baguio Herald Express", type:"Photos", title:"Adivay 2024", url:"https://www.facebook.com/share/p/1Hz3iWUrqY/"},
+  {client:"Baguio Herald Express", type:"Photos", title:"Nateng ay Nataguan Cookfest", url:"https://www.facebook.com/share/p/1G3L19AHsQ/"},
+  {client:"Baguio Herald Express", type:"Photos", title:"Benguet Provincial Capitol Christmas Tree Lighting", url:"https://www.facebook.com/share/p/1G7Nkszwx3/"},
+  {client:"Baguio Public Information Office", type:"News Article", title:"City's Youth Join Voter Engagement Workshop", url:"https://new.baguio.gov.ph/news/citys-youth-join-voter-engagement-workshop"},
+  {client:"Baguio Public Information Office", type:"News Report", title:"Civil Registry Caravan", url:"https://www.facebook.com/share/v/19iN6Apko2/"},
+  {client:"Baguio Public Information Office", type:"News Report", title:"Filipino Food Month CookFest", url:"https://www.facebook.com/share/v/173DkaVjHs/"},
+  {client:"Baguio Public Information Office", type:"News Report", title:"National Cancer Awareness Month", url:"https://www.facebook.com/share/v/173UaBENwy/"},
+  {client:"Baguio Public Information Office", type:"News Report", title:"Electronic Waste Collection Campaign", url:"https://www.facebook.com/share/v/177PWdqGFg/"},
+  {client:"Baguio Public Information Office", type:"News Report", title:"Ibagiw Creative Village", url:"https://www.facebook.com/share/v/1Lk1d4r2WK/"},
+  {client:"Baguio Public Information Office", type:"News Report", title:"Epekto ng Plastic, Polusyon", url:"https://www.facebook.com/share/v/1HFWK8ggXh/"},
+  {client:"Baguio Public Information Office", type:"Reels", title:"Fire Prevention Month", url:"https://www.facebook.com/share/v/1CSrc1rhw7/"},
+  {client:"Baguio Public Information Office", type:"Reels", title:"Pansa-Nopen", url:"https://www.instagram.com/reel/DJYCpPMgEZf/"},
+  {client:"Baguio Public Information Office", type:"Reels", title:"Green Z", url:"https://www.instagram.com/reel/DIxKs7bg7ti/"},
+  {client:"Baguio Public Information Office", type:"Reels", title:"Where To Gov?", url:"https://www.instagram.com/reel/DIJCjipieGb/"},
+  {client:"Baguio Public Information Office", type:"Reels", title:"Ep 2 | Green Z", url:"https://www.instagram.com/tv/DG1yIUNMvdX/"},
+  {client:"Baguio Public Information Office", type:"Reels", title:"Ep 2 | Where To Gov?", url:"https://www.instagram.com/p/DGcCFflNbLq/"}
+];
+
+const typeClass = {
+  "News Article":"news-article",
+  "News Report":"news-report",
+  "Photos":"photos",
+  "Reels":"reels"
+};
+
+// Build ticker
+const ticker = document.getElementById('ticker');
+const tickerItems = data.map(d => `<span>${d.title.toUpperCase()}</span>`).join('');
+ticker.innerHTML = tickerItems + tickerItems;
+
+// Build client sections
+const clients = [...new Set(data.map(d => d.client))];
+const workEl = document.getElementById('work');
+
+clients.forEach(client => {
+  const items = data.filter(d => d.client === client);
+  const section = document.createElement('section');
+  section.className = 'client-section';
+  section.dataset.client = client;
+
+  const head = document.createElement('div');
+  head.className = 'client-head';
+  head.innerHTML = `<h2>${client}</h2><span class="mono">${items.length} pieces</span>`;
+  section.appendChild(head);
+
+  const list = document.createElement('div');
+  list.className = 'item-list';
+
+  items.forEach(item => {
+    const a = document.createElement('a');
+    a.className = 'item';
+    a.href = item.url;
+    a.target = '_blank';
+    a.rel = 'noopener noreferrer';
+    a.dataset.type = item.type;
+    a.innerHTML = `
+      <span class="tag ${typeClass[item.type]}">${item.type}</span>
+      <h3>${item.title}</h3>
+      <span class="arrow">View ↗</span>
+    `;
+    list.appendChild(a);
+  });
+
+  section.appendChild(list);
+  workEl.appendChild(section);
+});
+
+// Filtering
+const filterBtns = document.querySelectorAll('.filter-btn');
+filterBtns.forEach(btn => {
+  btn.addEventListener('click', () => {
+    filterBtns.forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const type = btn.dataset.type;
+    document.querySelectorAll('.item').forEach(el => {
+      const show = type === 'all' || el.dataset.type === type;
+      el.classList.toggle('hidden', !show);
+    });
+    document.querySelectorAll('.client-section').forEach(sec => {
+      const visible = sec.querySelectorAll('.item:not(.hidden)').length;
+      sec.style.display = visible === 0 ? 'none' : '';
+    });
+  });
+});
+</script>
+
+</body>
+</html>
